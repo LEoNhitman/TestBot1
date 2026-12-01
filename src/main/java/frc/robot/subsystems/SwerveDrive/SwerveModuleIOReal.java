@@ -83,7 +83,7 @@ public class SwerveModuleIOReal implements SwerveModuleIO {
 
         inputs.steerAppliedOutput = steerMotor.getAppliedOutput();
         inputs.steerCurrentAmps = steerMotor.getOutputCurrent();
-        inputs.steerConnected = true;
+        inputs.steerConnected = steerMotor.getLastError() == com.revrobotics.REVLibError.kOk;
 
         // Read and correct the absolute encoder position.
 
